@@ -324,8 +324,8 @@ export async function checkLocalReminderIfDue(state) {
   const zh = state.lang !== 'en';
   const title = zh ? '🫖 每日腦點心 · 嘆早茶動腦筋時間！' : '🫖 Daily MindSum · Tea & Brain Time!';
   const body = zh
-    ? '喵～今日嘅「時事必玩」同 3 籠腦點心已經準備好，入嚟輕鬆玩兩局啦！'
-    : "Meow~! Today's Daily News + 3 Brain Dim Sum dishes are ready whenever you are!";
+    ? '喵～今日嘅 4 籠隨機新鮮腦點心已經準備好，入嚟輕鬆玩兩局啦！'
+    : "Meow~! Today's 4 fresh random Brain Dim Sum dishes are ready whenever you are!";
 
   try {
     const reg = await navigator.serviceWorker.ready;

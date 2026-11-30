@@ -111,27 +111,29 @@ function shuffleList(arr) {
   return copy;
 }
 
-export function buildShuffledDailyDishes(excludeIds, keepAfterNews) {
+export const ALL_DAILY_GAMES = ['news'].concat(OTHER_DAILY_GAMES);
+
+export function buildShuffledDailyDishes(excludeIds, keepIds) {
   const excl = new Set(Array.isArray(excludeIds) ? excludeIds : []);
   const kept = [];
-  if (Array.isArray(keepAfterNews)) {
-    for (let i = 0; i < keepAfterNews.length; i++) {
-      const id = keepAfterNews[i];
-      if (id !== 'news' && OTHER_DAILY_GAMES.indexOf(id) !== -1 && kept.indexOf(id) === -1 && kept.length < 3) {
+  if (Array.isArray(keepIds)) {
+    for (let i = 0; i < keepIds.length; i++) {
+      const id = keepIds[i];
+      if (ALL_DAILY_GAMES.indexOf(id) !== -1 && kept.indexOf(id) === -1 && kept.length < 4) {
         kept.push(id);
       }
     }
   }
-  const needed = Math.max(0, 3 - kept.length);
+  const needed = Math.max(0, 4 - kept.length);
   const freshPreferred = shuffleList(
-    OTHER_DAILY_GAMES.filter(function (id) {
+    ALL_DAILY_GAMES.filter(function (id) {
       return kept.indexOf(id) === -1 && !excl.has(id);
     })
   );
   const picked = freshPreferred.slice(0, needed);
   if (picked.length < needed) {
     const fallback = shuffleList(
-      OTHER_DAILY_GAMES.filter(function (id) {
+      ALL_DAILY_GAMES.filter(function (id) {
         return kept.indexOf(id) === -1 && picked.indexOf(id) === -1;
       })
     );
@@ -139,18 +141,18 @@ export function buildShuffledDailyDishes(excludeIds, keepAfterNews) {
       picked.push(fallback[k]);
     }
   }
-  return ['news'].concat(kept, picked);
+  return kept.concat(picked);
 }
 
 export function reshuffleDailyDishes(state) {
   if (!state || !state.daily) return [];
   const stamps = state.daily.stamps || {};
   const current = Array.isArray(state.daily.dishes) ? state.daily.dishes : [];
-  const stampedNonNews = current.filter(function (id) {
-    return id !== 'news' && Boolean(stamps[id]);
+  const stampedAlready = current.filter(function (id) {
+    return Boolean(stamps[id]);
   });
-  state.daily.dishes = buildShuffledDailyDishes(current.slice(1), stampedNonNews);
-  state.daily.shuffledV2 = true;
+  state.daily.dishes = buildShuffledDailyDishes(current, stampedAlready);
+  state.daily.allRandomV3 = true;
   saveState(state);
   return state.daily.dishes;
 }
@@ -218,10 +220,10 @@ export function createDefaultState() {
     },
     daily: {
       date: getTodayDateStr(),
-      // 'news' is pinned as #1 daily; the remaining 3 dishes are shuffled!
+      // All 4 daily Brain Dim Sum dishes are randomly drawn from all 36 games!
       dishes: buildShuffledDailyDishes([], []),
-      stamps: {}, // e.g. { news: { score: 90, stars: 3 } }
-      shuffledV2: true
+      stamps: {}, // e.g. { sudoku: { score: 90, stars: 3 } }
+      allRandomV3: true
     },
     unlockedAlbumIds: ['har-gow', 'puer'], // Give 2 welcoming starter collectibles!
     inviteBonusClaimedCodes: [],
@@ -250,7 +252,7 @@ export function loadState() {
         daily: {
           ...state.daily,
           ...(parsed.daily || {}),
-          shuffledV2: Boolean(parsed.daily && parsed.daily.shuffledV2)
+          allRandomV3: Boolean(parsed.daily && parsed.daily.allRandomV3)
         },
         seen: { ...(parsed.seen || {}) }
       };
@@ -265,28 +267,27 @@ export function loadState() {
   }
 
   const today = getTodayDateStr();
-  // Keep 'news' pinned as #1 daily, and shuffle the remaining 3 dishes from all other 15 games!
+  // All 4 daily dishes are randomly shuffled across all 36 games (avoiding yesterday's picks)!
   if (state.daily.date !== today) {
-    const prevOthers = Array.isArray(state.daily.dishes) ? state.daily.dishes.slice(1) : [];
+    const prevDishes = Array.isArray(state.daily.dishes) ? state.daily.dishes : [];
     state.daily = {
       date: today,
-      dishes: buildShuffledDailyDishes(prevOthers, []),
+      dishes: buildShuffledDailyDishes(prevDishes, []),
       stamps: {},
-      shuffledV2: true
+      allRandomV3: true
     };
   } else if (
-    !state.daily.shuffledV2 ||
+    !state.daily.allRandomV3 ||
     !Array.isArray(state.daily.dishes) ||
-    state.daily.dishes.length !== 4 ||
-    state.daily.dishes[0] !== 'news'
+    state.daily.dishes.length !== 4
   ) {
     const curStamps = state.daily.stamps || {};
     const prevDishes = Array.isArray(state.daily.dishes) ? state.daily.dishes : [];
-    const stampedOthers = prevDishes.filter(function (id) {
-      return id !== 'news' && Boolean(curStamps[id]);
+    const stampedAlready = prevDishes.filter(function (id) {
+      return Boolean(curStamps[id]);
     });
-    state.daily.dishes = buildShuffledDailyDishes(prevDishes.slice(1), stampedOthers);
-    state.daily.shuffledV2 = true;
+    state.daily.dishes = buildShuffledDailyDishes(prevDishes, stampedAlready);
+    state.daily.allRandomV3 = true;
   }
   if (state.stats.todayDate !== today) {
     state.stats.todayDate = today;

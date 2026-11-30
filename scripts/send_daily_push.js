@@ -303,14 +303,14 @@ function buildReminderMessage(lang) {
   if (lang === 'en') {
     return {
       title: '🫖 Daily MindSum · Tea & Brain Time!',
-      body: "Meow~! Mochi has today's Daily News + 3 fresh Brain Dim Sum dishes ready for you!",
+      body: "Meow~! Mochi has 4 fresh random Brain Dim Sum games ready for you today!",
       url: APP_URL,
       tag: 'daily-mindsum-reminder'
     };
   }
   return {
     title: '🫖 每日腦點心 · 嘆早茶動腦筋時間！',
-    body: '喵～阿喵已經準備好今日「時事必玩」同 3 籠新鮮腦點心，入嚟輕鬆蓋印仔啦！',
+    body: '喵～阿喵已經隨機準備好今日 4 籠新鮮腦點心，入嚟輕鬆蓋印仔啦！',
     url: APP_URL,
     tag: 'daily-mindsum-reminder'
   };

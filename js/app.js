@@ -594,202 +594,144 @@ function renderHomeView() {
   const zh = lang === 'zh';
   const hour = new Date().getHours();
   const greetKey = hour < 12 ? 'morningGreet' : hour < 18 ? 'afternoonGreet' : 'eveningGreet';
-  const rank = getRankTitle(state.stats.totalPoints, lang);
 
   const dishes = state.daily.dishes;
   const nextUnstamped = dishes.find(d => !state.daily.stamps[d]);
+  const nextMeta = nextUnstamped ? GAME_CATALOG.find(g => g.id === nextUnstamped) : null;
   const doneCount = dishes.filter(d => Boolean(state.daily.stamps[d])).length;
 
-  const ctaLabel = !nextUnstamped
-    ? t(lang, 'bonusSteamerBtn')
+  const mainBtnHeadline = !nextUnstamped
+    ? zh
+      ? '今日 4 關已完成！再來一局加餸'
+      : 'ALL 4 CLEAR! PLAY BONUS GAME'
     : doneCount === 0
-    ? t(lang, 'startDailyBtn')
-    : t(lang, 'continueDailyBtn');
+    ? zh
+      ? '撳呢度開始今日健腦遊戲！'
+      : "PLAY TODAY'S DAILY GAME!"
+    : zh
+    ? `繼續今日第 ${doneCount + 1} / 4 關！`
+    : `CONTINUE DAILY GAME (${doneCount + 1} of 4)!`;
+
+  const mainBtnSub = nextMeta
+    ? zh
+      ? `下一關：${nextMeta.icon} ${pickText(nextMeta.title, 'zh')}（唔限時間 · 輕鬆玩）`
+      : `Up Next: ${nextMeta.icon} ${pickText(nextMeta.title, 'en')} (Untimed)`
+    : zh
+    ? '🎲 隨機再抽一款新鮮點心挑戰'
+    : '🎲 Spin a fresh random brain game';
 
   const quipPool = MASTER_BO_QUIPS[lang] || MASTER_BO_QUIPS.zh;
   const curQuip = quipPool[boQuipIdx % quipPool.length];
   const shownName = state.profile.displayName || (zh ? '醒神茶客' : 'Tea Guest');
-  const overallEval =
-    state.stats.gamesCompleted > 0
-      ? evaluateAgePerformance({
-          age: state.profile.age,
-          recentRounds: state.stats.recentRounds,
-          lang
-        })
-      : null;
+  const bond = getMochiBondInfo(state.stats.mochiBondXP || 0, lang);
+  const treats = typeof state.stats.mochiTreats === 'number' ? state.stats.mochiTreats : 3;
 
   const wrap = document.createElement('div');
-  wrap.className = 'plaza-stage-shell';
+  wrap.className = 'home-clean-shell';
   wrap.innerHTML = `
-    <section class="nintendo-plaza-board">
-      <!-- Left Spotlight: 3D Character Guide Stage -->
-      <div class="plaza-character-wing">
-        <div class="plaza-player-banner">
-          <div class="plaza-player-id">
-            <span class="plaza-avatar-badge">${escapeHtml(state.profile.avatar || '🫖')}</span>
-            <div>
-              <div class="plaza-player-name">${escapeHtml(state.profile.homeBadge || '🇭🇰')} ${escapeHtml(shownName)}${
-                state.profile.age ? ` <small>(${Number(state.profile.age) || ''}${zh ? '歲' : 'y'})</small>` : ''
-              }</div>
-              <div class="plaza-player-rank">${rank} · ${t(lang, greetKey)}</div>
-            </div>
+    <!-- 1. TOP-AND-CENTER PRIMARY START STAGE (Unmistakable First Action!) -->
+    <section class="home-hero-launch-card">
+      <div class="home-hero-top-row">
+        <div class="home-hero-mochi-wrap" id="plazaBoStageWrap" title="${zh ? '輕撳阿喵摸摸頭！' : 'Tap to pet Mochi!'}">
+          <div id="plazaBo3DMount" class="home-bo-3d-compact"></div>
+        </div>
+        <div class="home-hero-greeting">
+          <div class="home-player-line">
+            <span>${escapeHtml(state.profile.homeBadge || '🇭🇰')} <strong>${escapeHtml(shownName)}</strong></span>
+            <span class="home-inline-stats">🔥 ${state.stats.streak}${zh ? '日' : 'd'} · ⭐ ${state.stats.totalPoints}${zh ? '分' : 'pts'}</span>
           </div>
-        </div>
-
-        <div class="plaza-3d-pedestal-wrap" id="plazaBoStageWrap">
-          <div class="plaza-spotlight-ring"></div>
-          <div id="plazaBo3DMount" class="plaza-bo-3d-mount"></div>
-          <span class="plaza-poke-pill">👆 ${zh ? '輕撳阿喵摸摸頭' : 'Pet 3D Mochi!'}</span>
-        </div>
-
-        ${(function () {
-          const bond = getMochiBondInfo(state.stats.mochiBondXP || 0, lang);
-          const treats = typeof state.stats.mochiTreats === 'number' ? state.stats.mochiTreats : 3;
-          return `
-            <div class="mochi-care-dock">
-              <div class="mochi-bond-top">
-                <span class="mochi-bond-label">💖 Lv.${bond.level} · ${escapeHtml(bond.title)}</span>
-                <span class="mochi-bond-xp">${bond.level < 5 ? `${bond.xp}/${bond.nextXp}` : 'MAX 👑'}</span>
-              </div>
-              <div class="mochi-bond-bar-track" aria-hidden="true">
-                <div class="mochi-bond-bar-fill" style="width:${bond.pct}%;"></div>
-              </div>
-              <div class="mochi-care-btns">
-                <button type="button" class="mochi-care-btn treat" id="feedMochiTreatBtn">
-                  🐟 ${zh ? `餵小魚乾 (${treats})` : `Feed Treat (${treats})`}
-                </button>
-                <button type="button" class="mochi-care-btn outfit" id="openMochiOutfitBtn">
-                  🎀 ${zh ? '阿喵換裝' : '3D Hats'}
-                </button>
-              </div>
-            </div>
-          `;
-        })()}
-
-        <div class="plaza-comic-bubble" id="boBubbleBtn">
-          <div class="plaza-bubble-head">
-            <span class="bo-name-tag">🐾 ${zh ? '三色招財貓阿喵 3D' : '3D Calico Cat Mochi'}</span>
-            <div style="display:flex;gap:0.3rem;">
-              <button type="button" class="baobo-voice-chip" id="plazaBoSpeakBtn">🔊 ${zh ? '朗讀' : 'Listen'}</button>
-              <button type="button" class="baobo-voice-chip" id="plazaBoNextTipBtn">💬 ${zh ? '換貼士' : 'Next Tip'}</button>
-            </div>
-          </div>
-          <div id="boSpeechText" class="plaza-bubble-body">${curQuip.text}</div>
-        </div>
-
-        <div class="plaza-stat-strip">
-          <span class="stat-pill fire">🔥 ${state.stats.streak} ${t(lang, 'streakUnit')}</span>
-          <span class="stat-pill teapot" title="Warm Teapot protects your streak!">🫖 ${state.stats.teapotShields} ${t(lang, 'teapotShield')}</span>
-          <span class="stat-pill points">⭐ ${state.stats.totalPoints} ${t(lang, 'pointsUnit')}</span>
-          ${
-            overallEval
-              ? `<button type="button" class="stat-pill vitality-jump" id="jumpVitalityBtn">
-                   🧠 ${zh ? `同齡前 ${overallEval.topPct}%` : `Top ${overallEval.topPct}%`}${
-                     overallEval.showVitalityAge ? ` · ${zh ? `活力 ${overallEval.vitalityAge}歲` : `Vitality ${overallEval.vitalityAge}`}` : ''
-                   } →
-                 </button>`
-              : ''
-          }
+          <div id="boSpeechText" class="home-mochi-tip">${t(lang, greetKey)}</div>
         </div>
       </div>
 
-      <!-- Right Spotlight: Today's Focused 4-Dish Quest Stage -->
-      <div class="plaza-quest-wing">
-        ${
-          state.prefs.dailyReminder !== false &&
-          isPushNotificationSupported() &&
-          getNotificationPermissionState() === 'default' &&
-          !state.prefs.reminderBannerDismissed
-            ? `<div class="reminder-opt-banner" id="homeReminderOptBar">
-                 <div class="reminder-opt-text">
-                   🔔 ${
-                     zh
-                       ? `每日 ${String(state.prefs.reminderHour || 9).padStart(2, '0')}:00 嘆茶提醒（預設開啟）`
-                       : `Daily ${String(state.prefs.reminderHour || 9).padStart(2, '0')}:00 play reminder (On by default)`
-                   }
-                 </div>
-                 <div class="reminder-opt-actions">
-                   <button type="button" class="reminder-mini-btn allow" id="homeAllowPushBtn">${
-                     zh ? '啟用通知' : 'Allow'
-                   }</button>
-                   <button type="button" class="reminder-mini-btn optout" id="homeOptOutPushBtn">${
-                     zh ? '關閉' : 'Opt Out'
-                   }</button>
-                 </div>
-               </div>`
-            : ''
-        }
-        <div class="stamp-slip focused-quest-slip">
-          <div class="stamp-slip-header">
-            <span>${t(lang, 'slipTitle')}</span>
-            <div style="display:flex;align-items:center;gap:0.4rem;">
-              ${
-                dishes.slice(1).some(dId => !state.daily.stamps[dId])
-                  ? `<button type="button" class="slip-shuffle-btn" id="shuffleDailyRestBtn" title="${
-                      zh ? '保留時事必玩，重新洗牌其餘點心' : 'Keep News pinned & shuffle the other dishes'
-                    }">🔀 ${zh ? '換菜' : 'Shuffle'}</button>`
-                  : ''
-              }
-              <span class="quest-progress-badge">${doneCount} / ${dishes.length} ${zh ? '完成' : 'Clear'}</span>
-            </div>
-          </div>
-          <div class="stamp-grid quest-2x2-grid" id="dailyStampGrid"></div>
+      <button type="button" class="btn-play-mega home-giant-start-btn" id="heroStartBtn">
+        <span class="giant-play-circle">▶</span>
+        <span class="giant-play-copy">
+          <span class="giant-play-title">${mainBtnHeadline}</span>
+          <span class="giant-play-sub">${escapeHtml(mainBtnSub)}</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- 2. TODAY'S 4 RANDOM DAILY GAMES -->
+    <section class="stamp-slip focused-quest-slip home-daily-card">
+      <div class="stamp-slip-header">
+        <span>${zh ? '📋 今日隨機四關點心紙' : "📋 Today's 4 Random Games"}</span>
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          ${
+            dishes.some(dId => !state.daily.stamps[dId])
+              ? `<button type="button" class="slip-shuffle-btn" id="shuffleDailyRestBtn" title="${
+                  zh ? '重新隨機抽換未玩嘅關卡' : 'Shuffle unplayed daily games'
+                }">🔀 ${zh ? '換一批' : 'Shuffle'}</button>`
+              : ''
+          }
+          <span class="quest-progress-badge">${doneCount} / ${dishes.length} ${zh ? '完成' : 'Clear'}</span>
         </div>
+      </div>
+      <div class="stamp-grid quest-2x2-grid" id="dailyStampGrid"></div>
+    </section>
 
-        <button type="button" class="btn-play-mega plaza-mega-cta" id="heroStartBtn">
-          <span>▶</span>
-          <span>${ctaLabel}</span>
+    ${
+      state.prefs.dailyReminder !== false &&
+      isPushNotificationSupported() &&
+      getNotificationPermissionState() === 'default' &&
+      !state.prefs.reminderBannerDismissed
+        ? `<div class="reminder-opt-banner" id="homeReminderOptBar">
+             <div class="reminder-opt-text">
+               🔔 ${
+                 zh
+                   ? `每日 ${String(state.prefs.reminderHour || 9).padStart(2, '0')}:00 嘆茶提醒（預設開啟）`
+                   : `Daily ${String(state.prefs.reminderHour || 9).padStart(2, '0')}:00 play reminder (On by default)`
+               }
+             </div>
+             <div class="reminder-opt-actions">
+               <button type="button" class="reminder-mini-btn allow" id="homeAllowPushBtn">${
+                 zh ? '啟用通知' : 'Allow'
+               }</button>
+               <button type="button" class="reminder-mini-btn optout" id="homeOptOutPushBtn">${
+                 zh ? '關閉' : 'Opt Out'
+               }</button>
+             </div>
+           </div>`
+        : ''
+    }
+
+    <!-- 3. CALM SECONDARY EXTRAS & MOCHI CORNER (Never competes with Play button!) -->
+    <section class="home-secondary-strip">
+      <div class="home-secondary-main">
+        <button type="button" class="btn btn-outline btn-sm" id="browseAllGamesBtn">
+          🕹️ ${zh ? '自選全部 36 款遊戲' : 'Browse All 36 Games'}
         </button>
-
-        <div class="plaza-quick-dock">
-          <button type="button" class="btn btn-plum btn-sm" id="surpriseHomeBtn">
-            🎲 ${zh ? '扭蛋抽關' : 'Gacha Spin'}
-          </button>
-          <button type="button" class="btn btn-gold btn-sm" id="browseAllGamesBtn">
-            🕹️ ${zh ? '全部 36 款卡帶' : 'All 36 Games'}
-          </button>
-          <button type="button" class="btn btn-jade btn-sm" id="shareCardBtn">
-            📲 ${zh ? '晒點心紙' : 'Share Card'}
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" id="inviteHomeBtn">
-            📨 ${zh ? '邀親友' : 'Invite'}
-          </button>
+        <button type="button" class="btn btn-outline btn-sm" id="surpriseHomeBtn">
+          🎲 ${zh ? '扭蛋隨機抽一關' : 'Random Spin'}
+        </button>
+      </div>
+      <div class="home-mochi-corner">
+        <span class="home-bond-chip">🐾 ${zh ? '阿喵' : 'Mochi'} Lv.${bond.level}（${escapeHtml(bond.title)}）</span>
+        <div class="home-mochi-actions">
+          <button type="button" class="chip-btn" id="feedMochiTreatBtn">🐟 ${zh ? `餵魚乾 (${treats})` : `Treat (${treats})`}</button>
+          <button type="button" class="chip-btn" id="openMochiOutfitBtn">🎀 ${zh ? '換帽仔' : '3D Hats'}</button>
+          <button type="button" class="chip-btn" id="shareCardBtn">📲 ${zh ? '分享' : 'Share'}</button>
+          <button type="button" class="chip-btn" id="inviteHomeBtn">📨 ${zh ? '邀親友' : 'Invite'}</button>
         </div>
       </div>
     </section>
   `;
 
-  // Mount 3D Lucky Cat Mochi on the Plaza Pedestal!
+  // Mount 3D Lucky Cat Mochi right beside the top greeting!
   const boMountEl = wrap.querySelector('#plazaBo3DMount');
   const plazaBo = mountBaoBo3D(boMountEl, {
-    size: 184,
+    size: 112,
     role: 'plaza',
     mood: doneCount === 4 ? 'cheer' : curQuip.mood,
     onTap: function () {
-      cycleBoQuip(true);
+      playSfx('meow', state.sound);
+      boQuipIdx = (boQuipIdx + 1) % quipPool.length;
+      const nextQ = quipPool[boQuipIdx];
+      plazaBo.setMood(nextQ.mood);
+      const sp = wrap.querySelector('#boSpeechText');
+      if (sp) sp.textContent = nextQ.text;
     }
-  });
-
-  const cycleBoQuip = isPetTap => {
-    playSfx(isPetTap ? 'meow' : 'switch', state.sound);
-    boQuipIdx = (boQuipIdx + 1) % quipPool.length;
-    const nextQ = quipPool[boQuipIdx];
-    plazaBo.setMood(nextQ.mood);
-    wrap.querySelector('#boSpeechText').textContent = nextQ.text;
-  };
-
-  wrap.querySelector('#plazaBoNextTipBtn').addEventListener('click', e => {
-    e.stopPropagation();
-    cycleBoQuip();
-  });
-
-  wrap.querySelector('#plazaBoSpeakBtn').addEventListener('click', e => {
-    e.stopPropagation();
-    const txt = wrap.querySelector('#boSpeechText').textContent;
-    plazaBo.poke();
-    plazaBo.setTalking(true);
-    speakText(txt, lang);
-    setTimeout(() => plazaBo.setTalking(false), 3200);
   });
 
   const feedBtn = wrap.querySelector('#feedMochiTreatBtn');
@@ -896,18 +838,15 @@ function renderHomeView() {
     const meta = GAME_CATALOG.find(g => g.id === dId);
     const stamped = state.daily.stamps[dId];
     const isNext = dId === nextUnstamped;
-    const isPinnedNews = idx === 0 && dId === 'news';
     const slot = document.createElement('button');
     slot.type = 'button';
     slot.className = `stamp-slot ${stamped ? 'done' : ''} ${isNext ? 'next-up-slot' : ''}`;
     slot.innerHTML = `
-      <span class="quest-num-badge ${isPinnedNews ? 'pinned-dish' : ''}">${
-        isPinnedNews ? (zh ? '📌 每日必玩' : '📌 Daily') : `#${idx + 1}`
-      }</span>
+      <span class="quest-num-badge">#${idx + 1}</span>
       <span class="stamp-slot-icon">${meta.icon}</span>
       <span class="stamp-slot-name">${pickText(meta.shortName, lang)}</span>
       <span class="stamp-slot-sub">
-        ${stamped ? '⭐'.repeat(stamped.stars) : isNext ? (zh ? '▶ 下一籠' : '▶ Up Next') : zh ? '撳此開局' : 'Play'}
+        ${stamped ? '⭐'.repeat(stamped.stars) : isNext ? (zh ? '▶ 下一關' : '▶ Up Next') : zh ? '撳此玩' : 'Play'}
       </span>
       ${stamped ? `<span class="red-chop">${t(lang, 'stampChop')}</span>` : ''}
     `;
