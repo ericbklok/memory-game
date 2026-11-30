@@ -63,6 +63,20 @@ import {
   mountCupShuffleGame
 } from './games/academy-games.js';
 import {
+  mountPicrossGame,
+  mountCubeCountGame,
+  mountCafeOrderGame,
+  mountNavigatorGame,
+  mountPawPathGame
+} from './games/layton-games.js';
+import {
+  mountCoinPurseGame,
+  mountProverbsGame,
+  mountSequencesGame,
+  mountLanternsGame,
+  mountSymmetryGame
+} from './games/tea-wit-games.js';
+import {
   ONLINE_WINDOW_MS,
   isFirebaseConfigured,
   initFirebaseIfConfigured,
@@ -732,7 +746,7 @@ function renderHomeView() {
             🎲 ${zh ? '扭蛋抽關' : 'Gacha Spin'}
           </button>
           <button type="button" class="btn btn-gold btn-sm" id="browseAllGamesBtn">
-            🕹️ ${zh ? '全部 26 款卡帶' : 'All 26 Games'}
+            🕹️ ${zh ? '全部 36 款卡帶' : 'All 36 Games'}
           </button>
           <button type="button" class="btn btn-jade btn-sm" id="shareCardBtn">
             📲 ${zh ? '晒點心紙' : 'Share Card'}
@@ -1049,7 +1063,7 @@ function renderGamesTabView() {
         <div style="flex:1;min-width:0;">
           <h1 style="margin:0;font-size:1.24rem;font-weight:900;">🕹️ ${t(lang, 'quickPickTitle')}</h1>
           <p style="margin:0.15rem 0 0;color:var(--ink-muted);font-size:0.88rem;font-weight:700;">
-            ${zh ? '26 款無計時健腦卡帶 · 腦鍛鍊＋靈活腦學校＋港溫情懷零重複題庫！' : '26 untimed brain cartridges · Brain Age & Academy classics, non-repeating!'}
+            ${zh ? '36 款無計時健腦卡帶 · 腦鍛鍊＋靈活腦學校＋數織推理零重複題庫！' : '36 untimed brain cartridges · Brain Age, Academy & Picross classics, non-repeating!'}
           </p>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -1134,6 +1148,16 @@ function launchGame(gameId) {
   else if (gameId === 'spotlight') mountSpotlightGame(ctx);
   else if (gameId === 'radicals') mountRadicalsGame(ctx);
   else if (gameId === 'cupshuffle') mountCupShuffleGame(ctx);
+  else if (gameId === 'picross') mountPicrossGame(ctx);
+  else if (gameId === 'cubecount') mountCubeCountGame(ctx);
+  else if (gameId === 'cafeorder') mountCafeOrderGame(ctx);
+  else if (gameId === 'navigator') mountNavigatorGame(ctx);
+  else if (gameId === 'pawpath') mountPawPathGame(ctx);
+  else if (gameId === 'coinpurse') mountCoinPurseGame(ctx);
+  else if (gameId === 'proverbs') mountProverbsGame(ctx);
+  else if (gameId === 'sequences') mountSequencesGame(ctx);
+  else if (gameId === 'lanterns') mountLanternsGame(ctx);
+  else if (gameId === 'symmetry') mountSymmetryGame(ctx);
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1969,7 +1993,7 @@ function showStartScreen(forceEditProfile) {
       </div>
 
       <h1 class="start-title-zh">每日腦點心</h1>
-      <div class="start-title-en">DAILY MINDSUM · 26 BRAIN GAMES</div>
+      <div class="start-title-en">DAILY MINDSUM · 36 BRAIN GAMES</div>
 
       <div class="start-mascot-stage" style="margin:0.35rem auto 0.55rem;">
         <span class="start-float-icon">🥟</span>
@@ -2348,8 +2372,8 @@ function openWelcomeTourModal(initialStep) {
         mood: 'cheer',
         title: zh ? '🕹️ 零計時壓力 · 語音貼士與設定' : '🕹️ Stress-Free Play, Voice & Settings',
         voice: zh
-          ? '全部廿六款遊戲都唔限時間，輕輕一撳就玩得。隨時撳喇叭聽廣東話或英文朗讀，或者撳右上角齒輪調整字體大細、語速同地區！即刻開波嘆早茶啦！'
-          : 'All 26 games are untimed and single-tap. Tap Read Aloud anytime to listen, use Hints freely, or tap the top-right Gear icon to customize text size, voice speed, and city focus!',
+          ? '全部卅六款遊戲都唔限時間，輕輕一撳就玩得。隨時撳喇叭聽廣東話或英文朗讀，或者撳右上角齒輪調整字體大細、語速同地區！即刻開波嘆早茶啦！'
+          : 'All 36 games are untimed and single-tap. Tap Read Aloud anytime to listen, use Hints freely, or tap the top-right Gear icon to customize text size, voice speed, and city focus!',
         bodyHtml: `
           <div class="tour-showcase-box">
             <p style="margin:0;font-size:0.9rem;line-height:1.6;">
@@ -2746,8 +2770,8 @@ function openSettingsModal() {
             playSfx('switch', state.sound);
             showToast(
               state.lang === 'zh'
-                ? '✅ 已將全部 26 款點心設為所選難度！'
-                : '✅ Updated difficulty across all 26 games!'
+                ? '✅ 已將全部 36 款點心設為所選難度！'
+                : '✅ Updated difficulty across all 36 games!'
             );
             refreshAll();
           });

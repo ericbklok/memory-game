@@ -200,7 +200,15 @@ export function renderBrainRadarSvg(perGamePlays, lang) {
       en: 'Memory',
       val: Math.min(
         1,
-        0.28 + ((p.memory || 0) + (p.melody || 0) + (p.news || 0) + (p.headcount || 0) + (p.steamer || 0)) * 0.1
+        0.28 +
+          ((p.memory || 0) +
+            (p.melody || 0) +
+            (p.news || 0) +
+            (p.headcount || 0) +
+            (p.steamer || 0) +
+            (p.cafeorder || 0) +
+            (p.pawpath || 0)) *
+            0.09
       )
     },
     {
@@ -209,8 +217,16 @@ export function renderBrainRadarSvg(perGamePlays, lang) {
       val: Math.min(
         1,
         0.28 +
-          ((p.sudoku || 0) + (p.tenpai || 0) + (p.blocks || 0) + (p.shisen || 0) + (p.balance || 0) + (p.tangram || 0)) *
-            0.09
+          ((p.sudoku || 0) +
+            (p.tenpai || 0) +
+            (p.blocks || 0) +
+            (p.shisen || 0) +
+            (p.balance || 0) +
+            (p.tangram || 0) +
+            (p.picross || 0) +
+            (p.navigator || 0) +
+            (p.lanterns || 0)) *
+            0.08
       )
     },
     {
@@ -218,7 +234,15 @@ export function renderBrainRadarSvg(perGamePlays, lang) {
       en: 'Math',
       val: Math.min(
         1,
-        0.28 + ((p.math || 0) + (p.make24 || 0) + (p.quicksign || 0) + (p.clocktower || 0)) * 0.11
+        0.28 +
+          ((p.math || 0) +
+            (p.make24 || 0) +
+            (p.quicksign || 0) +
+            (p.clocktower || 0) +
+            (p.cubecount || 0) +
+            (p.coinpurse || 0) +
+            (p.sequences || 0)) *
+            0.09
       )
     },
     {
@@ -226,7 +250,7 @@ export function renderBrainRadarSvg(perGamePlays, lang) {
       en: 'Verbal',
       val: Math.min(
         1,
-        0.28 + ((p.vocab || 0) + (p.words || 0) + (p.history || 0) + (p.radicals || 0)) * 0.1
+        0.28 + ((p.vocab || 0) + (p.words || 0) + (p.history || 0) + (p.radicals || 0) + (p.proverbs || 0)) * 0.09
       )
     },
     {
@@ -241,8 +265,9 @@ export function renderBrainRadarSvg(perGamePlays, lang) {
             (p.spotdiff || 0) +
             (p.trail || 0) +
             (p.spotlight || 0) +
-            (p.cupshuffle || 0)) *
-            0.09
+            (p.cupshuffle || 0) +
+            (p.symmetry || 0)) *
+            0.08
       )
     }
   ];

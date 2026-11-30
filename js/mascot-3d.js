@@ -107,6 +107,46 @@ export const GAME_COACH_LINES = {
   cupshuffle: {
     zh: '睇實阿喵將金鈴奶皇包收埋喺邊籠，蓋埋竹籠洗牌之後，憑眼力搵返佢出嚟喵～！',
     en: 'Watch which steamer Mochi hides the Golden Custard Bun under, follow the swaps, and tap where it landed!'
+  },
+  picross: {
+    zh: '望實每行每列嘅數字線索填滿方格，一針一線織出可愛茶樓圖畫喵！撳錯仲會自動幫你標記留空～',
+    en: 'Use the row and column number clues to fill cells and weave a cute pixel-art picture, meow~!'
+  },
+  cubecount: {
+    zh: '數下畫面入面一共有幾多個立體木箱（記得計埋後排墊底支撐嗰啲！）卡關可撳「🐾 分層透視」喵！',
+    en: 'Count all wooden tea-crates in the 3D stack (including supporting blocks underneath)! Tap 💡 for Layer X-Ray!'
+  },
+  cafeorder: {
+    zh: '街坊落單時間！記實每位茶客叫咩飲品、冷熱同埋點心麵包，再去水吧執齊餐盤撳鐘上菜喵！',
+    en: 'Listen to or read each regular’s café order, then head to the counter to assemble their exact tray!'
+  },
+  navigator: {
+    zh: '由阿喵企緊嘅起點同箭嘴方向出發，跟住直行、左轉、右轉指示，撳下最後行到邊間舖頭喵！',
+    en: 'Start from Mochi’s position and facing arrow, follow the walking turns, and tap the destination shop!'
+  },
+  pawpath: {
+    zh: '睇實阿喵肉球一步步踩過邊幾張茶墊，記住次序跟住踩返（挑戰級仲有倒轉次序㗎）喵！',
+    en: 'Watch Mochi hop cushion-by-cushion and tap the exact path back (watch for Reverse mode on Challenge)!'
+  },
+  coinpurse: {
+    zh: '今次唔止計總數，仲要用「指定咁多個銀仔」啱啱好湊夠目標金額放入荷包喵！',
+    en: 'Fill Mochi’s coin purse to hit the exact dollar target using the EXACT required number of coins!'
+  },
+  proverbs: {
+    zh: '地道抵死廣東話歇後語同生動英文諺語！估下後半句係咩意思，隨時撳喇叭聽我讀喵～',
+    en: 'Playful Cantonese puns & vivid English proverbs! Pick the witty meaning and tap 🔊 anytime!'
+  },
+  sequences: {
+    zh: '望下呢排竹茶籌上面嘅數字規律（加減、倍數或者隔格跳），揀出問號嗰支茶籌嘅數字喵！',
+    en: 'Spot the number pattern across the carved bamboo tallies and pick the missing value!'
+  },
+  lanterns: {
+    zh: '每撳一盞花燈都會連同上下左右一齊開關，幫阿喵點亮晒成個廟街夜市所有紅燈籠啦喵！',
+    en: 'Tapping a lantern flips it plus its up/down/left/right neighbors — light up every lantern in the market!'
+  },
+  symmetry: {
+    zh: '對照左邊嶺南滿洲窗嘅彩色玻璃，喺右邊畫出左右完全鏡像對稱嘅靚窗花喵！',
+    en: 'Mirror the left stained-glass pattern onto the right pane across the golden center line!'
   }
 };
 
@@ -147,7 +187,17 @@ export const GAME_ROLE_HATS = {
   shisen: { hat: 'leaf', zh: '🌱 阿喵茶侶', en: '🌱 Tea-Buddy Mochi' },
   blocks: { hat: 'leaf', zh: '🧱 阿喵木匠', en: '🧱 Woodcraft Mochi' },
   stroop: { hat: 'leaf', zh: '🎨 阿喵畫師', en: '🎨 Artist Mochi' },
-  melody: { hat: 'crown', zh: '🎵 阿喵樂師', en: '🎵 Maestro Mochi' }
+  melody: { hat: 'crown', zh: '🎵 阿喵樂師', en: '🎵 Maestro Mochi' },
+  picross: { hat: 'leaf', zh: '🖼️ 阿喵織錦師', en: '🖼️ Weaver Mochi' },
+  cubecount: { hat: 'detective', zh: '📦 阿喵倉務長', en: '📦 Inspector Mochi' },
+  cafeorder: { hat: 'chef', zh: '🧾 阿喵冰室伙記', en: '🧾 Barista Mochi' },
+  navigator: { hat: 'conductor', zh: '🗺️ 阿喵導遊', en: '🗺️ Tour-Guide Mochi' },
+  pawpath: { hat: 'crown', zh: '🐾 阿喵輕功王', en: '🐾 Hopper Mochi' },
+  coinpurse: { hat: 'chef', zh: '🪙 阿喵招財掌櫃', en: '🪙 Treasurer Mochi' },
+  proverbs: { hat: 'scholar', zh: '🎭 阿喵講古佬', en: '🎭 Storyteller Mochi' },
+  sequences: { hat: 'scholar', zh: '🎋 阿喵算學師', en: '🎋 Tally-Master Mochi' },
+  lanterns: { hat: 'crown', zh: '🏮 阿喵掌燈人', en: '🏮 Lantern-Keeper Mochi' },
+  symmetry: { hat: 'leaf', zh: '🪞 阿喵玻璃匠', en: '🪞 Glazier Mochi' }
 };
 
 let globalMochiHatPref = 'auto';

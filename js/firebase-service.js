@@ -32,7 +32,17 @@ const ALLOWED_GAMES = [
   'tangram',
   'spotlight',
   'radicals',
-  'cupshuffle'
+  'cupshuffle',
+  'picross',
+  'cubecount',
+  'cafeorder',
+  'navigator',
+  'pawpath',
+  'coinpurse',
+  'proverbs',
+  'sequences',
+  'lanterns',
+  'symmetry'
 ];
 const CIRCLE_CODE_RE = /^[A-Z0-9-]{3,16}$/;
 

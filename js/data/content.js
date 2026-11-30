@@ -1,5 +1,5 @@
 export const GAME_CATEGORIES = [
-  { id: 'all', icon: '🌟', zh: '全部 (26)', en: 'All (26)' },
+  { id: 'all', icon: '🌟', zh: '全部 (36)', en: 'All (36)' },
   { id: 'memory', icon: '🧠', zh: '記憶力', en: 'Memory' },
   { id: 'logic', icon: '🧩', zh: '邏輯推理', en: 'Logic' },
   { id: 'math', icon: '🧮', zh: '靈活心算', en: 'Math' },
@@ -345,6 +345,136 @@ export const GAME_CATALOG = [
       en: 'Mochi hides a Golden Custard Bun under a bamboo steamer and swaps them — track it with your eyes!'
     },
     pillar: { zh: '動態追蹤 · 目光鎖定', en: 'Dynamic Visual Tracking' }
+  },
+  {
+    id: 'picross',
+    cat: 'logic',
+    theme: 'blue',
+    icon: '🖼️',
+    title: { zh: '茶畫織錦數織', en: 'Tea-House Picross' },
+    shortName: { zh: '數織畫', en: 'Picross' },
+    desc: {
+      zh: '根據橫行與直列嘅數字線索填格織錦，逐步呈現超過 200 幅茶壺、天星小輪與萌貓像素畫！',
+      en: 'Use row & column number clues to weave 200+ cozy pixel-art teapots, ferries & Mochi emblems!'
+    },
+    pillar: { zh: '行列推理 · 邏輯數織', en: 'Grid Deduction · Nonogram' }
+  },
+  {
+    id: 'cubecount',
+    cat: 'math',
+    theme: 'gold',
+    icon: '📦',
+    title: { zh: '立體蒸籠數積木', en: '3D Stacked Cube Count' },
+    shortName: { zh: '數積木', en: '3D Cubes' },
+    desc: {
+      zh: '數清立體茶木箱一共有幾多舊（記得計埋後排墊底嘅木箱！），附阿喵分層透視貼士！',
+      en: 'Count every wooden tea-crate in the 3D stack (including hidden supporting blocks!), with Mochi Layer X-Ray!'
+    },
+    pillar: { zh: '立體空間 · 深度點算', en: '3D Spatial Counting' }
+  },
+  {
+    id: 'cafeorder',
+    cat: 'memory',
+    theme: 'red',
+    icon: '🧾',
+    title: { zh: '茶餐廳執單王', en: 'Cha Chaan Teng Order Up' },
+    shortName: { zh: '執餐單', en: 'Cafe Order' },
+    desc: {
+      zh: '聽實或睇實街坊叫嘅冷熱茶飲同菠蘿油蛋撻，入水吧準確執齊餐盤撳鐘上菜！',
+      en: 'Remember regulars’ HK café drink, ice/heat & pastry orders (with voice!), then assemble their trays!'
+    },
+    pillar: { zh: '多項工作記憶 · 聽讀記', en: 'Multi-Item Working Memory' }
+  },
+  {
+    id: 'navigator',
+    cat: 'logic',
+    theme: 'jade',
+    icon: '🗺️',
+    title: { zh: '港溫行街認方向', en: 'Street Map Navigator' },
+    shortName: { zh: '認方向', en: 'Map Walk' },
+    desc: {
+      zh: '望實 4×4 港溫街區地圖，跟住直行、左轉、右轉指示，搵出阿喵最後行到邊間舖頭！',
+      en: 'Follow step-by-step forward, left & right walking turns on a 4×4 street map to spot Mochi’s destination!'
+    },
+    pillar: { zh: '方向感 · 空間導航', en: 'Spatial Orientation' }
+  },
+  {
+    id: 'pawpath',
+    cat: 'memory',
+    theme: 'plum',
+    icon: '🐾',
+    title: { zh: '阿喵腳印跟路走', en: "Mochi's Paw-Path" },
+    shortName: { zh: '跟腳印', en: 'Paw Path' },
+    desc: {
+      zh: '睇實阿喵一步步踩過邊幾張茶座軟墊，跟住相同（或挑戰級倒轉！）次序撳返出嚟！',
+      en: 'Watch Mochi hop step-by-step across silk cushions, then tap the exact sequence (or reverse on Challenge)!'
+    },
+    pillar: { zh: '順序空間記憶', en: 'Sequential Spatial Recall' }
+  },
+  {
+    id: 'coinpurse',
+    cat: 'math',
+    theme: 'gold',
+    icon: '🪙',
+    title: { zh: '精明湊銀仔', en: 'Exact-Coin Purse' },
+    shortName: { zh: '湊銀仔', en: 'Coin Purse' },
+    desc: {
+      zh: '唔止計啱總數，仲要用「指定數量」嘅銀仔湊出目標金額，考你靈活組合心算！',
+      en: 'Make the target dollar amount using the EXACT required number of coins in Mochi’s silk purse!'
+    },
+    pillar: { zh: '組合優化 · 精準心算', en: 'Coin Optimization Math' }
+  },
+  {
+    id: 'proverbs',
+    cat: 'verbal',
+    theme: 'red',
+    icon: '🎭',
+    title: { zh: '廣東歇後語與妙語', en: 'Cantonese Puns & Proverbs' },
+    shortName: { zh: '歇後語', en: 'Wit & Puns' },
+    desc: {
+      zh: '精選超過 90 句地道抵死廣東話歇後語及英文生動諺語（附語音朗讀與阿喵解畫）！',
+      en: '90+ playful Cantonese xiehouyu puns in ZH & vivid everyday idioms/proverbs in EN, with audio!'
+    },
+    pillar: { zh: '幽默語感 · 文化智慧', en: 'Figurative Wit · Culture' }
+  },
+  {
+    id: 'sequences',
+    cat: 'math',
+    theme: 'blue',
+    icon: '🎋',
+    title: { zh: '茶籌數列搵規律', en: 'Bamboo Tally Sequences' },
+    shortName: { zh: '搵規律', en: 'Sequences' },
+    desc: {
+      zh: '觀察一排竹製茶籌上面嘅數字變化規律，推理出問號茶籌應該填邊個數！',
+      en: 'Spot the arithmetic or alternating pattern across carved bamboo tea-tallies and pick the missing number!'
+    },
+    pillar: { zh: '數列規律 · 歸納推理', en: 'Pattern & Rule Induction' }
+  },
+  {
+    id: 'lanterns',
+    cat: 'logic',
+    theme: 'red',
+    icon: '🏮',
+    title: { zh: '廟街點燈陣', en: 'Night-Market Lantern Flip' },
+    shortName: { zh: '點燈陣', en: 'Lanterns' },
+    desc: {
+      zh: '輕撳一盞花燈會連同上下左右一齊開關，動腦筋用幾步點亮晒成個夜市花燈陣！',
+      en: 'Tapping a lantern flips it and its + neighbors — light up every lantern in the night market!'
+    },
+    pillar: { zh: '連鎖規劃 · 逆向思考', en: 'Multi-Step Planning' }
+  },
+  {
+    id: 'symmetry',
+    cat: 'focus',
+    theme: 'plum',
+    icon: '🪞',
+    title: { zh: '滿洲窗花對稱畫', en: 'Stained-Glass Symmetry' },
+    shortName: { zh: '對稱窗', en: 'Symmetry' },
+    desc: {
+      zh: '參照左邊傳統嶺南滿洲彩色窗花，喺右邊塗上完美左右鏡像對稱嘅玻璃色彩！',
+      en: 'Paint the right pane of a colorful Cantonese stained-glass window as a mirror reflection!'
+    },
+    pillar: { zh: '鏡像對稱 · 視覺空間', en: 'Mirror Symmetry · Focus' }
   }
 ];
 

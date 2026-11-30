@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-mindsum-v21';
+const CACHE_NAME = 'daily-mindsum-v22';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -31,6 +31,8 @@ const CORE_ASSETS = [
   './js/games/spot-diff-game.js',
   './js/games/brain-age-games.js',
   './js/games/academy-games.js',
+  './js/games/layton-games.js',
+  './js/games/tea-wit-games.js',
   './data/daily-news.json'
 ];
 
