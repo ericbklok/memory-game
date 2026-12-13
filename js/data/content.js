@@ -1,10 +1,52 @@
 export const GAME_CATEGORIES = [
-  { id: 'all', icon: '🌟', zh: '全部 (36)', en: 'All (36)' },
-  { id: 'memory', icon: '🧠', zh: '記憶力', en: 'Memory' },
-  { id: 'logic', icon: '🧩', zh: '邏輯推理', en: 'Logic' },
-  { id: 'math', icon: '🧮', zh: '靈活心算', en: 'Math' },
-  { id: 'verbal', icon: '📖', zh: '語言博學', en: 'Language' },
-  { id: 'focus', icon: '👀', zh: '眼力專注', en: 'Focus' }
+  {
+    id: 'all',
+    icon: '🌟',
+    theme: 'red',
+    zh: '全部',
+    en: 'All',
+    desc: { zh: '按 5 大健腦類別分區瀏覽全部點心', en: 'Browse all games organized by 5 brain-training categories' }
+  },
+  {
+    id: 'memory',
+    icon: '🧠',
+    theme: 'jade',
+    zh: '記憶力訓練',
+    en: 'Memory Exercises',
+    desc: { zh: '鍛鍊短期記憶、順序記憶與生活細節回想', en: 'Train short-term recall, sequence memory & everyday details' }
+  },
+  {
+    id: 'logic',
+    icon: '🧩',
+    theme: 'blue',
+    zh: '邏輯與解謎',
+    en: 'Logic & Puzzles',
+    desc: { zh: '推理分析、空間規劃與經典益智挑戰', en: 'Deductive reasoning, spatial planning & classic puzzles' }
+  },
+  {
+    id: 'math',
+    icon: '🧮',
+    theme: 'gold',
+    zh: '生活心算',
+    en: 'Mental Math',
+    desc: { zh: '日常計數、數感直覺與規律演算', en: 'Everyday arithmetic, number sense & pattern counting' }
+  },
+  {
+    id: 'verbal',
+    icon: '📖',
+    theme: 'plum',
+    zh: '語言與博學',
+    en: 'Language & Culture',
+    desc: { zh: '成語俗語、詞匯拆字與港溫懷舊常識', en: 'Idioms, vocabulary, character forging & nostalgic trivia' }
+  },
+  {
+    id: 'focus',
+    icon: '👀',
+    theme: 'red',
+    zh: '眼力與專注',
+    en: 'Focus & Observation',
+    desc: { zh: '細節比對、動態追蹤與大腦專注力', en: 'Visual spotting, dynamic tracking & sharp attention' }
+  }
 ];
 
 export const GAME_CATALOG = [

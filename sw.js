@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daily-mindsum-v23';
+const CACHE_NAME = 'daily-mindsum-v24';
 const CORE_ASSETS = [
   './',
   './index.html',

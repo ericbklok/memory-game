@@ -890,19 +890,25 @@ function renderHomeView() {
   mainEl.appendChild(wrap);
 }
 
-function renderCategoryBarInto(barEl, targetGridEl) {
+function getCategoryCount(catId) {
+  if (catId === 'all') return GAME_CATALOG.length;
+  return GAME_CATALOG.filter(g => g.cat === catId).length;
+}
+
+function renderCategoryBarInto(barEl, targetShelfEl) {
   const lang = state.lang;
   barEl.innerHTML = '';
   GAME_CATEGORIES.forEach(cat => {
+    const count = getCategoryCount(cat.id);
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.className = `cat-pill ${selectedGameCategory === cat.id ? 'active' : ''}`;
-    pill.textContent = `${cat.icon} ${cat[lang]}`;
+    pill.innerHTML = `<span>${cat.icon} ${cat[lang]}</span><span class="cat-pill-count">${count}</span>`;
     pill.addEventListener('click', () => {
       playSfx('switch', state.sound);
       selectedGameCategory = cat.id;
-      renderCategoryBarInto(barEl, targetGridEl);
-      renderGameCardsInto(targetGridEl, selectedGameCategory);
+      renderCategoryBarInto(barEl, targetShelfEl);
+      renderGameCardsInto(targetShelfEl, selectedGameCategory, barEl);
     });
     barEl.appendChild(pill);
   });
@@ -942,48 +948,113 @@ function spinSurpriseRoulette(gridEl) {
   tick();
 }
 
-function renderGameCardsInto(gridEl, catFilter) {
+function buildGameCardButton(g, lang, lvlNames) {
+  const fallbackLvl = g.id === 'make24' ? 0 : 1;
+  const lvl = typeof state.stats.perGameLevel[g.id] === 'number' ? state.stats.perGameLevel[g.id] : fallbackLvl;
+  const plays = (state.stats.perGamePlays && state.stats.perGamePlays[g.id]) || 0;
+  const medalLabel =
+    plays >= 5
+      ? `👑 ×${plays}`
+      : plays > 0
+      ? `⭐ ×${plays}`
+      : lang === 'zh'
+      ? '✨ 新卡帶'
+      : '✨ New!';
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.dataset.gameId = g.id;
+  btn.className = `game-card cartridge-tile theme-${g.theme || 'jade'}`;
+  btn.innerHTML = `
+    <div class="cartridge-top-notch"></div>
+    <div class="cartridge-header-row">
+      <div class="game-icon-box">${g.icon}</div>
+      <span class="play-medal">${medalLabel}</span>
+    </div>
+    <h3 class="game-card-title">${pickText(g.title, lang)}</h3>
+    <div class="cartridge-meta-row">
+      <span class="level-tag" style="margin-top:0;">${pickText(g.pillar, lang)} · ${lvlNames[lvl]}</span>
+    </div>
+  `;
+  btn.addEventListener('click', () => {
+    playSfx('switch', state.sound);
+    inDailySequence = false;
+    launchGame(g.id);
+  });
+  return btn;
+}
+
+function renderGameCardsInto(shelfEl, catFilter, catBarEl) {
   const lang = state.lang;
+  const zh = lang === 'zh';
   const filter = catFilter || 'all';
   const lvlNames = [t(lang, 'lvlEasy'), t(lang, 'lvlMed'), t(lang, 'lvlHard')];
-  gridEl.innerHTML = '';
+  shelfEl.innerHTML = '';
 
-  const list = filter === 'all' ? GAME_CATALOG : GAME_CATALOG.filter(g => g.cat === filter);
+  const categoriesToShow =
+    filter === 'all'
+      ? GAME_CATEGORIES.filter(c => c.id !== 'all')
+      : GAME_CATEGORIES.filter(c => c.id === filter);
 
-  list.forEach(g => {
-    const fallbackLvl = g.id === 'make24' ? 0 : 1;
-    const lvl = typeof state.stats.perGameLevel[g.id] === 'number' ? state.stats.perGameLevel[g.id] : fallbackLvl;
-    const plays = (state.stats.perGamePlays && state.stats.perGamePlays[g.id]) || 0;
-    const medalLabel =
-      plays >= 5
-        ? `👑 ×${plays}`
-        : plays > 0
-        ? `⭐ ×${plays}`
-        : lang === 'zh'
-        ? '✨ 新卡帶'
-        : '✨ New!';
+  categoriesToShow.forEach(cat => {
+    const gamesInCat = GAME_CATALOG.filter(g => g.cat === cat.id);
+    if (!gamesInCat.length) return;
 
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.dataset.gameId = g.id;
-    btn.className = `game-card cartridge-tile theme-${g.theme || 'jade'}`;
-    btn.innerHTML = `
-      <div class="cartridge-top-notch"></div>
-      <div class="cartridge-header-row">
-        <div class="game-icon-box">${g.icon}</div>
-        <span class="play-medal">${medalLabel}</span>
+    const playedCount = gamesInCat.filter(
+      g => state.stats.perGamePlays && state.stats.perGamePlays[g.id] > 0
+    ).length;
+
+    const section = document.createElement('section');
+    section.className = `category-shelf-section theme-${cat.theme || 'jade'}`;
+    section.dataset.category = cat.id;
+
+    const countText = zh ? `${gamesInCat.length} 款` : `${gamesInCat.length} games`;
+    const playedText =
+      playedCount > 0
+        ? zh
+          ? `已玩 ${playedCount}/${gamesInCat.length}`
+          : `${playedCount}/${gamesInCat.length} played`
+        : '';
+
+    const actionBtnHtml =
+      filter === 'all'
+        ? `<button type="button" class="cat-section-action" data-focus-cat="${cat.id}">${zh ? '只看此類 →' : 'Focus →'}</button>`
+        : `<button type="button" class="cat-section-action" data-focus-cat="all">${zh ? '← 顯示全部' : '← Show All'}</button>`;
+
+    section.innerHTML = `
+      <div class="category-shelf-header">
+        <div class="category-shelf-heading">
+          <span class="category-shelf-icon" aria-hidden="true">${cat.icon}</span>
+          <div class="category-shelf-titles">
+            <h2 class="category-shelf-title">${cat[lang]}</h2>
+            ${cat.desc ? `<p class="category-shelf-desc">${pickText(cat.desc, lang)}</p>` : ''}
+          </div>
+        </div>
+        <div class="category-shelf-meta">
+          <span class="category-count-badge">${countText}${playedText ? ` · ${playedText}` : ''}</span>
+          ${actionBtnHtml}
+        </div>
       </div>
-      <h3 class="game-card-title">${pickText(g.title, lang)}</h3>
-      <div class="cartridge-meta-row">
-        <span class="level-tag" style="margin-top:0;">${pickText(g.pillar, lang)} · ${lvlNames[lvl]}</span>
-      </div>
+      <div class="games-grid cartridge-shelf-grid"></div>
     `;
-    btn.addEventListener('click', () => {
-      playSfx('switch', state.sound);
-      inDailySequence = false;
-      launchGame(g.id);
+
+    const actionBtn = section.querySelector('.cat-section-action');
+    if (actionBtn) {
+      actionBtn.addEventListener('click', () => {
+        playSfx('switch', state.sound);
+        selectedGameCategory = actionBtn.dataset.focusCat || 'all';
+        if (catBarEl) renderCategoryBarInto(catBarEl, shelfEl);
+        renderGameCardsInto(shelfEl, selectedGameCategory, catBarEl);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    const catGrid = section.querySelector('.cartridge-shelf-grid');
+    gamesInCat.forEach(g => {
+      catGrid.appendChild(buildGameCardButton(g, lang, lvlNames));
     });
-    gridEl.appendChild(btn);
+
+    shelfEl.appendChild(section);
   });
 }
 
@@ -1002,7 +1073,7 @@ function renderGamesTabView() {
         <div style="flex:1;min-width:0;">
           <h1 style="margin:0;font-size:1.24rem;font-weight:900;">🕹️ ${t(lang, 'quickPickTitle')}</h1>
           <p style="margin:0.15rem 0 0;color:var(--ink-muted);font-size:0.88rem;font-weight:700;">
-            ${zh ? '36 款無計時健腦卡帶 · 腦鍛鍊＋靈活腦學校＋數織推理零重複題庫！' : '36 untimed brain cartridges · Brain Age, Academy & Picross classics, non-repeating!'}
+            ${zh ? '36 款無計時健腦卡帶 · 按 5 大類別分區陳列，零重複題庫輕鬆玩！' : '36 untimed brain cartridges · Organized into 5 categories, non-repeating!'}
           </p>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -1016,7 +1087,7 @@ function renderGamesTabView() {
       </div>
       <div class="cat-filter-bar" id="allGamesCatBar" style="margin-top:0.75rem;"></div>
     </div>
-    <div class="games-grid cartridge-shelf-grid" id="allGamesGrid"></div>
+    <div class="category-shelves-wrap" id="allGamesGrid"></div>
   `;
   mountBaoBo3D(wrap.querySelector('#shelfBo3DSlot'), {
     size: 78,
@@ -1027,7 +1098,7 @@ function renderGamesTabView() {
   const gridEl = wrap.querySelector('#allGamesGrid');
   const catBar = wrap.querySelector('#allGamesCatBar');
   renderCategoryBarInto(catBar, gridEl);
-  renderGameCardsInto(gridEl, selectedGameCategory);
+  renderGameCardsInto(gridEl, selectedGameCategory, catBar);
 
   wrap.querySelector('#surpriseAllBtn').addEventListener('click', () => spinSurpriseRoulette(gridEl));
   wrap.querySelector('#managePhotosBtn').addEventListener('click', openFamilyPhotosModal);
