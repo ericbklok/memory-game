@@ -36,10 +36,6 @@ export const GAME_COACH_LINES = {
     zh: '望實呢副十張牌（三組順子／刻子加一對眼），揀出摸入即刻食糊嗰張牌喵！',
     en: 'Study the 10-tile hand and pick the exact winning tile that completes 3 melds + 1 pair!'
   },
-  shisen: {
-    zh: '揀兩隻相同嘅牌，只要連線轉彎唔超過兩次就可以消走！搵唔到可以撳提示或洗牌～',
-    en: 'Match two identical tiles that connect with at most 2 turns! Use Hint or Shuffle anytime.'
-  },
   make24: {
     zh: '先撳一張撲克牌 → 再揀 ＋ − × ÷ → 再撳第二張牌，將四張牌合併成目標數字！',
     en: 'Tap a card → pick + − × ÷ → tap a second card to merge all 4 cards into the target!'
@@ -184,7 +180,6 @@ export const GAME_ROLE_HATS = {
   wordsearch: { hat: 'detective', zh: '🔤 阿喵尋字探員', en: '🔤 Word-Scout Mochi' },
   trail: { hat: 'detective', zh: '🧭 阿喵領路員', en: '🧭 Pathfinder Mochi' },
   tangram: { hat: 'detective', zh: '🧩 阿喵巧匠', en: '🧩 Artisan Mochi' },
-  shisen: { hat: 'leaf', zh: '🌱 阿喵茶侶', en: '🌱 Tea-Buddy Mochi' },
   blocks: { hat: 'leaf', zh: '🧱 阿喵木匠', en: '🧱 Woodcraft Mochi' },
   stroop: { hat: 'leaf', zh: '🎨 阿喵畫師', en: '🎨 Artist Mochi' },
   melody: { hat: 'crown', zh: '🎵 阿喵樂師', en: '🎵 Maestro Mochi' },

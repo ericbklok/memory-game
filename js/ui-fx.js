@@ -220,7 +220,6 @@ export function renderBrainRadarSvg(perGamePlays, lang) {
           ((p.sudoku || 0) +
             (p.tenpai || 0) +
             (p.blocks || 0) +
-            (p.shisen || 0) +
             (p.balance || 0) +
             (p.tangram || 0) +
             (p.picross || 0) +

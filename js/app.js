@@ -39,7 +39,6 @@ import {
 import {
   mountSudokuGame,
   mountTenpaiGame,
-  mountShisenGame,
   mountMake24Game,
   mountWordSearchGame,
   mountBlocksGame,
@@ -700,7 +699,7 @@ function renderHomeView() {
     <section class="home-secondary-strip">
       <div class="home-secondary-main">
         <button type="button" class="btn btn-outline btn-sm" id="browseAllGamesBtn">
-          🕹️ ${zh ? '自選全部 36 款遊戲' : 'Browse All 36 Games'}
+          🕹️ ${zh ? `自選全部 ${GAME_CATALOG.length} 款遊戲` : `Browse All ${GAME_CATALOG.length} Games`}
         </button>
         <button type="button" class="btn btn-outline btn-sm" id="surpriseHomeBtn">
           🎲 ${zh ? '扭蛋隨機抽一關' : 'Random Spin'}
@@ -1073,7 +1072,7 @@ function renderGamesTabView() {
         <div style="flex:1;min-width:0;">
           <h1 style="margin:0;font-size:1.24rem;font-weight:900;">🕹️ ${t(lang, 'quickPickTitle')}</h1>
           <p style="margin:0.15rem 0 0;color:var(--ink-muted);font-size:0.88rem;font-weight:700;">
-            ${zh ? '36 款無計時健腦卡帶 · 按 5 大類別分區陳列，零重複題庫輕鬆玩！' : '36 untimed brain cartridges · Organized into 5 categories, non-repeating!'}
+            ${zh ? `${GAME_CATALOG.length} 款無計時健腦卡帶 · 按 5 大類別分區陳列，零重複題庫輕鬆玩！` : `${GAME_CATALOG.length} untimed brain cartridges · Organized into 5 categories, non-repeating!`}
           </p>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -1140,7 +1139,6 @@ function launchGame(gameId) {
   else if (gameId === 'eagle') mountEagleGame(ctx);
   else if (gameId === 'sudoku') mountSudokuGame(ctx);
   else if (gameId === 'tenpai') mountTenpaiGame(ctx);
-  else if (gameId === 'shisen') mountShisenGame(ctx);
   else if (gameId === 'make24') mountMake24Game(ctx);
   else if (gameId === 'wordsearch') mountWordSearchGame(ctx);
   else if (gameId === 'blocks') mountBlocksGame(ctx);
@@ -2382,8 +2380,8 @@ function openWelcomeTourModal(initialStep) {
         mood: 'cheer',
         title: zh ? '🕹️ 零計時壓力 · 語音貼士與設定' : '🕹️ Stress-Free Play, Voice & Settings',
         voice: zh
-          ? '全部卅六款遊戲都唔限時間，輕輕一撳就玩得。隨時撳喇叭聽廣東話或英文朗讀，或者撳右上角齒輪調整字體大細、語速同地區！即刻開波嘆早茶啦！'
-          : 'All 36 games are untimed and single-tap. Tap Read Aloud anytime to listen, use Hints freely, or tap the top-right Gear icon to customize text size, voice speed, and city focus!',
+          ? '全部卅五款遊戲都唔限時間，輕輕一撳就玩得。隨時撳喇叭聽廣東話或英文朗讀，或者撳右上角齒輪調整字體大細、語速同地區！即刻開波嘆早茶啦！'
+          : `All ${GAME_CATALOG.length} games are untimed and single-tap. Tap Read Aloud anytime to listen, use Hints freely, or tap the top-right Gear icon to customize text size, voice speed, and city focus!`,
         bodyHtml: `
           <div class="tour-showcase-box">
             <p style="margin:0;font-size:0.9rem;line-height:1.6;">
@@ -2780,8 +2778,8 @@ function openSettingsModal() {
             playSfx('switch', state.sound);
             showToast(
               state.lang === 'zh'
-                ? '✅ 已將全部 36 款點心設為所選難度！'
-                : '✅ Updated difficulty across all 36 games!'
+                ? `✅ 已將全部 ${GAME_CATALOG.length} 款點心設為所選難度！`
+                : `✅ Updated difficulty across all ${GAME_CATALOG.length} games!`
             );
             refreshAll();
           });

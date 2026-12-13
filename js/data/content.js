@@ -155,19 +155,6 @@ export const GAME_CATALOG = [
     pillar: { zh: '圖案組合 · 麻雀智慧', en: 'Pattern Grouping' }
   },
   {
-    id: 'shisen',
-    cat: 'logic',
-    theme: 'red',
-    icon: '🀅',
-    title: { zh: '麻雀連連看消消樂', en: 'Mahjong Pair Clear' },
-    shortName: { zh: '連連看', en: 'Tile Link' },
-    desc: {
-      zh: '搵出兩隻相同而連線轉彎唔超過兩次嘅麻雀／點心牌配對消除，越玩越順手！',
-      en: 'Connect matching Mahjong & Dim Sum tiles within two turns to clear the board!'
-    },
-    pillar: { zh: '空間規劃 · 視覺搜尋', en: 'Spatial Planning' }
-  },
-  {
     id: 'make24',
     cat: 'math',
     theme: 'red',

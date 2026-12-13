@@ -15,7 +15,6 @@ const ALLOWED_GAMES = [
   'eagle',
   'sudoku',
   'tenpai',
-  'shisen',
   'make24',
   'wordsearch',
   'blocks',

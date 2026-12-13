@@ -43,7 +43,6 @@ export const OTHER_DAILY_GAMES = [
   'eagle',
   'sudoku',
   'tenpai',
-  'shisen',
   'make24',
   'wordsearch',
   'blocks',
@@ -201,26 +200,26 @@ export function createDefaultState() {
       recentRounds: [],
       perGamePlays: {
         news: 0, memory: 0, math: 0, history: 0, words: 0, eagle: 0,
-        sudoku: 0, tenpai: 0, shisen: 0, make24: 0, wordsearch: 0, blocks: 0, stroop: 0, melody: 0, vocab: 0, spotdiff: 0,
+        sudoku: 0, tenpai: 0, make24: 0, wordsearch: 0, blocks: 0, stroop: 0, melody: 0, vocab: 0, spotdiff: 0,
         headcount: 0, balance: 0, steamer: 0, quicksign: 0, clocktower: 0, trail: 0, tangram: 0, spotlight: 0, radicals: 0, cupshuffle: 0,
         picross: 0, cubecount: 0, cafeorder: 0, navigator: 0, pawpath: 0, coinpurse: 0, proverbs: 0, sequences: 0, lanterns: 0, symmetry: 0
       },
       perGameLevel: {
         news: 1, memory: 1, math: 1, history: 1, words: 1, eagle: 1,
-        sudoku: 1, tenpai: 1, shisen: 1, make24: 0, wordsearch: 1, blocks: 1, stroop: 1, melody: 1, vocab: 1, spotdiff: 1,
+        sudoku: 1, tenpai: 1, make24: 0, wordsearch: 1, blocks: 1, stroop: 1, melody: 1, vocab: 1, spotdiff: 1,
         headcount: 1, balance: 1, steamer: 1, quicksign: 1, clocktower: 1, trail: 1, tangram: 1, spotlight: 1, radicals: 1, cupshuffle: 1,
         picross: 1, cubecount: 1, cafeorder: 1, navigator: 1, pawpath: 1, coinpurse: 1, proverbs: 1, sequences: 1, lanterns: 1, symmetry: 1
       }, // 0=Easy, 1=Standard, 2=Challenge (Make 24 defaults to 0 Relaxed!)
       perGameCleanStreak: {
         news: 0, memory: 0, math: 0, history: 0, words: 0, eagle: 0,
-        sudoku: 0, tenpai: 0, shisen: 0, make24: 0, wordsearch: 0, blocks: 0, stroop: 0, melody: 0, vocab: 0, spotdiff: 0,
+        sudoku: 0, tenpai: 0, make24: 0, wordsearch: 0, blocks: 0, stroop: 0, melody: 0, vocab: 0, spotdiff: 0,
         headcount: 0, balance: 0, steamer: 0, quicksign: 0, clocktower: 0, trail: 0, tangram: 0, spotlight: 0, radicals: 0, cupshuffle: 0,
         picross: 0, cubecount: 0, cafeorder: 0, navigator: 0, pawpath: 0, coinpurse: 0, proverbs: 0, sequences: 0, lanterns: 0, symmetry: 0
       }
     },
     daily: {
       date: getTodayDateStr(),
-      // All 4 daily Brain Dim Sum dishes are randomly drawn from all 36 games!
+      // All 4 daily Brain Dim Sum dishes are randomly drawn from all 35 games!
       dishes: buildShuffledDailyDishes([], []),
       stamps: {}, // e.g. { sudoku: { score: 90, stars: 3 } }
       allRandomV3: true
@@ -267,7 +266,13 @@ export function loadState() {
   }
 
   const today = getTodayDateStr();
-  // All 4 daily dishes are randomly shuffled across all 36 games (avoiding yesterday's picks)!
+  const validGameIds = new Set(['news'].concat(OTHER_DAILY_GAMES));
+  const hasInvalidDish =
+    Array.isArray(state.daily.dishes) &&
+    state.daily.dishes.some(function (id) {
+      return !validGameIds.has(id);
+    });
+  // All 4 daily dishes are randomly shuffled across all 35 games (avoiding yesterday's picks)!
   if (state.daily.date !== today) {
     const prevDishes = Array.isArray(state.daily.dishes) ? state.daily.dishes : [];
     state.daily = {
@@ -279,12 +284,13 @@ export function loadState() {
   } else if (
     !state.daily.allRandomV3 ||
     !Array.isArray(state.daily.dishes) ||
-    state.daily.dishes.length !== 4
+    state.daily.dishes.length !== 4 ||
+    hasInvalidDish
   ) {
     const curStamps = state.daily.stamps || {};
     const prevDishes = Array.isArray(state.daily.dishes) ? state.daily.dishes : [];
     const stampedAlready = prevDishes.filter(function (id) {
-      return Boolean(curStamps[id]);
+      return validGameIds.has(id) && Boolean(curStamps[id]);
     });
     state.daily.dishes = buildShuffledDailyDishes(prevDishes, stampedAlready);
     state.daily.allRandomV3 = true;

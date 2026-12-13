@@ -1287,48 +1287,6 @@ button, input, select {
   font-size: 0.72rem;
 }
 
-/* Shisen-Sho Pair Clear */
-.shisen-grid {
-  display: grid;
-  gap: 0.45rem;
-  margin: 0.85rem auto;
-  max-width: 520px;
-}
-
-.shisen-tile {
-  aspect-ratio: 3 / 4;
-  min-height: 62px;
-  border-radius: 10px;
-  border: 2px solid #C5B290;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF1E0 100%);
-  box-shadow: 0 4px 0 #B8A17A;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  cursor: pointer;
-  padding: 0.2rem;
-}
-
-.shisen-tile.selected {
-  border-color: var(--red-chop);
-  background: #FFF0EE;
-  transform: translateY(-2px);
-}
-
-.shisen-tile.hinted {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-}
-
-.shisen-empty {
-  aspect-ratio: 3 / 4;
-  min-height: 62px;
-  border-radius: 10px;
-  border: 1.5px dashed rgba(197, 179, 147, 0.45);
-}
-
 /* Make 24 Playing Cards */
 .poker-row {
   display: flex;
